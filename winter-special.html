@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Зимний спешл — База знаний</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #FEF8FA;
+            padding: 20px 16px 40px;
+            min-height: 100vh;
+            color: #2B2B2B;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            margin-bottom: 28px;
+        }
+        .header h1 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #2B2B2B;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .header .sub {
+            color: #2B2B2B;
+            font-size: 15px;
+            border-left: 4px solid #E62369;
+            padding-left: 12px;
+            line-height: 1.5;
+        }
+        
+        /* Сетка для карточек */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        @media (min-width: 700px) {
+            .grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (min-width: 1000px) {
+            .grid { grid-template-columns: 1fr 1fr 1fr; }
+        }
+
+        /* Карточка */
+        .card {
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 24px 20px;
+            box-shadow: 0 6px 20px rgba(230, 35, 105, 0.05);
+            border: 1px solid #FAD4DE;
+            display: flex;
+            flex-direction: column;
+            transition: 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(230, 35, 105, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Заголовок и объем */
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 16px; /* Увеличил отступ, так как убрали теги */
+        }
+        .card-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #2B2B2B;
+            line-height: 1.2;
+        }
+        .card-volume {
+            background: #D2F0F2;
+            color: #2B7A8A;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        /* Блоки внутри карточки */
+        .card-block {
+            margin-top: 14px;
+            border-top: 1px solid #FAD4DE;
+            padding-top: 12px;
+        }
+        .card-block:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+        .block-title {
+            font-weight: 800;
+            font-size: 13px;
+            color: #E62369;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .block-content {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #2B2B2B;
+        }
+        .pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .pill {
+            background: #D2F0F2;
+            color: #2B7A8A;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            border: 1px solid #B8E4E8;
+        }
+        .tech-step {
+            margin-bottom: 4px;
+            display: flex;
+            gap: 6px;
+        }
+        .tech-step span {
+            color: #E62369;
+            font-weight: 700;
+        }
+        .note-warn {
+            background: #FFD1DC;
+            color: #8B234A;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-top: 10px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #B8A0AA;
+            font-size: 13px;
+            border-top: 1px solid #FAD4DE;
+            padding-top: 24px;
+        }
+        @media (max-width: 600px) {
+            .header h1 { font-size: 24px; }
+            .card { padding: 20px 16px; }
+            .card-title { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Зимний спешл</h1>
+        <div class="sub">Технологические карты сезонных напитков 2026-2027</div>
+    </div>
+
+    <div class="grid">
+        <!-- 1. Малиновый какао -->
+        <div class="card">
+            <div class="card-top">
+                <div class="card-title">«Малиновый» какао</div>
+                <div class="card-volume">300 мл</div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Состав</div>
+                <div class="block-content pill-group">
+                    <span class="pill">Какао — 5 г</span>
+                    <span class="pill">Молоко — 200 мл</span>
+                    <span class="pill">Сироп Малина — 15 мл</span>
+                    <span class="pill">Порошок малины — 1 г</span>
+                </div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Технология</div>
+                <div class="block-content">
+                    <div class="tech-step"><span>1.</span> В питчер вливаем молоко и добавляем какао. Перемешиваем капучинатором до однородности.</div>
+                    <div class="tech-step"><span>2.</span> Добавляем в питчер сироп.</div>
+                    <div class="tech-step"><span>3.</span> Взбиваем молоко с ингредиентами паровиком.</div>
+                    <div class="tech-step"><span>4.</span> Готовый напиток вливаем в чашку и украшаем порошком малины.</div>
+                </div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Вкусное описание</div>
+                <div class="block-content">Насыщенный какао, в меру сладкий, с приятной ягодной кислинкой – уютно и не приторно.</div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Подача</div>
+                <div class="block-content">Подается в чашке 300 мл с блюдцем и ложечкой.</div>
+            </div>
+        </div>
+
+        <!-- 2. Брусничный чай -->
+        <div class="card">
+            <div class="card-top">
+                <div class="card-title">Брусничный чай</div>
+                <div class="card-volume">800 мл</div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Состав</div>
+                <div class="block-content pill-group">
+                    <span class="pill">Зам. Брусника — 60 г</span>
+                    <span class="pill">Апельсин — 30 г</span>
+                    <span class="pill">Гвоздика — 3 шт</span>
+                    <span class="pill">Розмарин — 1 ветка</span>
+                    <span class="pill">Чай ассам — 2 г</span>
+                    <span class="pill">Мед — 30 г</span>
+                </div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Технология</div>
+                <div class="block-content">
+                    <div class="tech-step"><span>1.</span> Ягоды и апельсин положить в чайник, добавить немного кипятка и промять мадлером.</div>
+                    <div class="tech-step"><span>2.</span> Добавляем остальные ингредиенты и заливаем кипятком.</div>
+                    <div class="tech-step"><span>3.</span> Даем настояться пару минут.</div>
+                </div>
+                <div class="note-warn">🚫 НЕ ПЕРЕМЕШИВАЕМ ПАРОВИКОМ</div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Вкусное описание</div>
+                <div class="block-content">Согревающий дуэт терпкого ассама и яркой брусники, смягченный апельсиновой свежестью. Пряные ноты гвоздики и лёгкая хвойная глубина розмарина раскрываются в тёплом вкусе, а мёд добавляет натуральную сладость.</div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Подача</div>
+                <div class="block-content">Подается в чайнике 800 мл.</div>
+            </div>
+        </div>
+
+        <!-- 3. Хвойная вишня -->
+        <div class="card">
+            <div class="card-top">
+                <div class="card-title">Чай «Хвойная вишня»</div>
+                <div class="card-volume">800 мл</div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Состав</div>
+                <div class="block-content pill-group">
+                    <span class="pill">Вишневый сок — 100 мл</span>
+                    <span class="pill">Можжевельник — 5 г</span>
+                    <span class="pill">Чай Ассам — 2 г</span>
+                    <span class="pill">Зам. Вишня — 30 г</span>
+                    <span class="pill">Мед — 30 г</span>
+                </div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Технология</div>
+                <div class="block-content">
+                    <div class="tech-step"><span>1.</span> В маленьком питчере толчём можжевельник и заливаем кипятком (30 мл). Оставляем настояться.</div>
+                    <div class="tech-step"><span>2.</span> В чайник добавляем вишню и 60 мл горячей воды, разминаем ягоды мадлером.</div>
+                    <div class="tech-step"><span>3.</span> Затем добавляем остальные ингредиенты и настоявшийся концентрат можжевельника.</div>
+                    <div class="tech-step"><span>4.</span> Заливаем все кипятком и перемешиваем барной ложкой.</div>
+                </div>
+                <div class="note-warn">🚫 НЕ ПЕРЕМЕШИВАЕМ ПАРОВИКОМ</div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Вкусное описание</div>
+                <div class="block-content">Насыщенный чай с вишней и нотками хвои: ягодная сладость раскрывается на фоне свежей хвойной прохлады. Вкус получается глубоким и необычным.</div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Подача</div>
+                <div class="block-content">Подается в чайнике 800 мл.</div>
+            </div>
+        </div>
+
+        <!-- 4. Вишневый глинтвейн -->
+        <div class="card">
+            <div class="card-top">
+                <div class="card-title">Вишневый глинтвейн</div>
+                <div class="card-volume">350 мл</div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Состав</div>
+                <div class="block-content pill-group">
+                    <span class="pill">Корица — 1 г</span>
+                    <span class="pill">Перец горошек — 1 г</span>
+                    <span class="pill">Гвоздика — 1 г</span>
+                    <span class="pill">Бадьян — 1 г</span>
+                    <span class="pill">Сок Вишня — 300 мл</span>
+                    <span class="pill">Палочка корицы — 1 шт</span>
+                    <span class="pill">Апельсин — 10 г</span>
+                    <span class="pill">Лимон — 5 г</span>
+                    <span class="pill">Молотый имбирь — 1 г</span>
+                </div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Технология</div>
+                <div class="block-content">
+                    <div class="tech-step"><span>1.</span> В питчер вливаем сок, лимон, корицу, бадьян, молотый имбирь, гвоздику и перец.</div>
+                    <div class="tech-step"><span>2.</span> Все взбиваем паровиком.</div>
+                    <div class="tech-step"><span>3.</span> Вливаем в Хайбол.</div>
+                    <div class="tech-step"><span>4.</span> Украшаем готовый напиток долькой апельсина и палочкой корицы.</div>
+                </div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Вкусное описание</div>
+                <div class="block-content">Пряный, глубокий, по-настоящему зимний напиток: вишня даёт сочную основу, а специи добавляют характер и согревающее тепло. В аромате – корица и цитрусовые ноты, во вкусе – баланс ягодной кислинки и прямой глубины.</div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Подача</div>
+                <div class="block-content">Подается в Хайболе 350 мл.</div>
+            </div>
+        </div>
+
+        <!-- 5. Молочный шоколад -->
+        <div class="card">
+            <div class="card-top">
+                <div class="card-title">Молочный шоколад</div>
+                <div class="card-volume">300 мл</div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Состав</div>
+                <div class="block-content pill-group">
+                    <span class="pill">Молочный шоколад — 50 г</span>
+                    <span class="pill">Молоко 3.2% — 50 мл</span>
+                    <span class="pill">Сливки 22% — 150 мл</span>
+                    <span class="pill">Кукурузный крахмал — 3 г</span>
+                </div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Технология</div>
+                <div class="block-content">
+                    <div class="tech-step"><span>1.</span> В отдельный питчер вливаем молоко и добавляем крахмал. Перемешиваем капучинатором до полного растворения – в смеси не должно быть комочков.</div>
+                    <div class="tech-step"><span>2.</span> В чашку насыпаем шоколад и топим в микроволновке до однородной жидкой консистенции.</div>
+                    <div class="tech-step"><span>3.</span> В питчер добавляем сливки и разведённый крахмальный раствор. Взбить смесь паровиком.</div>
+                    <div class="tech-step"><span>4.</span> Добавить растопленный шоколад в питчер со сливочно-молочной смесью и перемешать капучинатором до однородности.</div>
+                </div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Вкусное описание</div>
+                <div class="block-content">Шелковистая текстура и мягкий шоколадный вкус: молочный шоколад раскрывается сливочными и чуть ванильными оттенками. Напиток тёплый и насыщенный – он согревает и оставляет приятное сладкое послевкусие.</div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Подача</div>
+                <div class="block-content">Подается в чашке 300 мл с блюдцем и ложечкой.</div>
+            </div>
+        </div>
+
+        <!-- 6. Капучино Снежная Ириска -->
+        <div class="card">
+            <div class="card-top">
+                <div class="card-title">Капучино «Снежная Ириска»</div>
+                <div class="card-volume">300 мл</div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Состав</div>
+                <div class="block-content pill-group">
+                    <span class="pill">Молоко — 200 мл</span>
+                    <span class="pill">Эспрессо — 36 мл</span>
+                    <span class="pill">Вареная сгущенка — 30 г</span>
+                    <span class="pill">Соль — щепотка</span>
+                    <span class="pill">Маршмеллоу — 2 шт</span>
+                </div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Технология</div>
+                <div class="block-content">
+                    <div class="tech-step"><span>1.</span> Готовим двойной эспрессо.</div>
+                    <div class="tech-step"><span>2.</span> В средний питчер добавляем сгущенку и соль, затем вливаем туда горячий эспрессо.</div>
+                    <div class="tech-step"><span>3.</span> Хорошо перемешиваем капучинатором до растворения сгущенки (НЕ ВЗБИВАЕМ).</div>
+                    <div class="tech-step"><span>4.</span> В другой питчер вливаем молоко и взбиваем паровиком.</div>
+                    <div class="tech-step"><span>5.</span> В чашку вливаем эспрессо со сгущенкой, а затем взбитое молоко.</div>
+                    <div class="tech-step"><span>6.</span> На шпажку насаживаем 2 маршмеллоу и поджариваем горелкой до золотистой корочки.</div>
+                    <div class="tech-step"><span>7.</span> Украшаем кофе шпажкой с поджаренными маршмеллоу сверху.</div>
+                </div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Вкусное описание</div>
+                <div class="block-content">Уютное сочетание кофейной горчинки и карамельно-сливочной сладости. Сверху — поджаренный маршмеллоу на палочке: с золотистой корочкой и тягучей сердцевиной. Можно макать в напиток — так вкус становится ещё нежнее.</div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Подача</div>
+                <div class="block-content">Подается в чашке 300 мл с блюдцем и ложечкой.</div>
+            </div>
+        </div>
+
+        <!-- 7. Латте Тирамису -->
+        <div class="card">
+            <div class="card-top">
+                <div class="card-title">Латте «Тирамису»</div>
+                <div class="card-volume">350 мл</div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Состав</div>
+                <div class="block-content pill-group">
+                    <span class="pill">Молоко — 200 мл</span>
+                    <span class="pill">Эспрессо — 36 мл</span>
+                    <span class="pill">Взбитые сливки — 30 г</span>
+                    <span class="pill">Какао — щепотка</span>
+                    <span class="pill">Сироп тирамису — 15 мл</span>
+                    <span class="pill">Печенье савоярди — 1 шт</span>
+                </div>
+            </div>
+            
+            <div class="card-block">
+                <div class="block-title">Технология</div>
+                <div class="block-content">
+                    <div class="tech-step"><span>1.</span> В питчер вливаем молоко и добавляем сироп. Взбиваем паровиком.</div>
+                    <div class="tech-step"><span>2.</span> Варим двойной эспрессо.</div>
+                    <div class="tech-step"><span>3.</span> В стакан Хайбол вливаем молоко, затем сверху вливаем эспрессо.</div>
+                    <div class="tech-step"><span>4.</span> Украшаем взбитыми сливками.</div>
+                    <div class="tech-step"><span>5.</span> На взбитые сливки кладем печенье Савоярди и все посыпаем какао.</div>
+                </div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Вкусное описание</div>
+                <div class="block-content">Нежный кофейно-молочный напиток с деликатными нотками тирамису. Сверху — воздушные взбитые сливки и хрустящее печенье савоярди с ванильным оттенком. Сладкий, но не приторный — идеален как десерт в чашке.</div>
+            </div>
+
+            <div class="card-block">
+                <div class="block-title">Подача</div>
+                <div class="block-content">Подается в Хайболе 350 мл.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">Обновлено: 08.12.2026</div>
+</div>
+</body>
+</html>
